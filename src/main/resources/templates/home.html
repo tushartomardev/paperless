@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes - NoteManager</title>
+  <link rel="stylesheet" th:href="@{/css/home-style.css}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      /* background-color: #f0f2f5; */
+      background: #d0dbe1;
+    }
+
+    .card {
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+
+    .card-footer {
+      background-color: transparent;
+      border-top: none;
+    }
+
+    .badge-high {
+      background-color: #e74c3c;
+      box-shadow: 0 0 10px #e74c3c70;
+      animation: glow 2s infinite alternate;
+    }
+
+    .badge-medium {
+      background-color: #f1c40f;
+      color: black !important;
+      box-shadow: 0 0 10px #f1c40f70;
+      animation: glow 2.5s infinite alternate;
+    }
+
+    .badge-low {
+      background-color: #2ecc71;
+      box-shadow: 0 0 10px #2ecc7170;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 5px rgba(255,255,255,0.2); }
+      to { box-shadow: 0 0 15px rgba(255,255,255,0.5); }
+    }
+
+    .mood {
+      display: inline-block;
+      animation: bounce 2s infinite;
+      font-size: 1.3rem;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    .btn-outline-primary, .btn-outline-danger {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-outline-primary:hover, .btn-outline-danger:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: whitesmoke;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4">
+    <a class="navbar-brand fw-bold" th:href="@{/notes/home}">NoteManager</a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:text="'Hello, ' + ${name}"></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/notes/home}">My Notes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger" th:href="@{/logout}">Logout</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">My Notes</h2>
+    <a class="btn btn-primary btn-lg" th:href="@{/notes/new}">+ New Note</a>
+  </div>
+
+  <!-- Search Bar -->
+    <div class="search-boxx">
+    <form th:action="@{/notes/search}" method="get" class="d-flex">
+      <input type="text" name="query" class="form-control me-2"
+             placeholder="Search notes..." th:value="${searchQuery}">
+      <button class="btn btn-outline-secondary" type="submit">Search</button>
+    </form>
+    </div>
+
+  <!-- Notes Grid -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <!-- <div class="col" th:each="note : ${notes}">
+      <div class="card h-100" th:style="'background-color:' + ${note.color}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="card-title">
+              <span th:text="${note.title}">Sample Note</span>
+              <span class="mood" th:text="${note.mood == 'happy' ? '😊' : (note.mood == 'sad' ? '😢' : '😐')}"></span>
+            </h5>
+            <span th:classappend="${note.priority == 'HIGH'} ? 'badge-high' : 
+                                 (${note.priority == 'MEDIUM'} ? 'badge-medium' : 'badge-low')"
+                  class="badge text-white px-3 py-1" 
+                  th:text="${note.priority}">PRIORITY</span>
+          </div>
+          <p class="card-text" th:text="${note.content}">Sample Content</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <small class="text-muted" th:text="${note.reminder != null ? #temporals.format(note.reminder, 'dd MMM yyyy • HH:mm') : 'No Reminder'}"></small>
+          <div>
+            <a th:href="@{'/notes/edit/' + ${note.id}}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <a th:href="@{'/notes/delete/' + ${note.id}}" class="btn btn-sm btn-outline-danger"
+               onclick="return confirm('Are you sure..🤔 you want to delete this note?')">Delete</a>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="col" th:each="note : ${notes}">
+  <div class="card h-100 clickable-card"
+       th:style="'background-color:' + ${note.color}"
+       th:attr="data-note-id=${note.id}">
+       
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="card-title">
+          <span th:text="${note.title}">Sample Note</span>
+          <span class="mood"
+                th:text="${note.mood == 'happy' ? '😊' : (note.mood == 'sad' ? '😢' : '😐')}"></span>
+        </h5>
+        <span th:classappend="${note.priority == 'HIGH'} ? 'badge-high' : 
+                             (${note.priority == 'MEDIUM'} ? 'badge-medium' : 'badge-low')"
+              class="badge text-white px-3 py-1" 
+              th:text="${note.priority}">PRIORITY</span>
+      </div>
+
+      <p class="card-text"
+         th:text="${#strings.length(note.content) > 120 ? #strings.substring(note.content, 0, 120) + '...' : note.content}">
+         Sample Content
+      </p>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between align-items-center">
+      <small class="text-muted"
+             th:text="${note.reminder != null ? #temporals.format(note.reminder, 'dd MMM yyyy • HH:mm') : 'No Reminder'}">
+      </small>
+
+      <div>
+        <a th:href="@{'/notes/edit/' + ${note.id}}" 
+           class="btn btn-sm btn-outline-primary"
+           onclick="event.stopPropagation()">Edit</a>
+
+        <a th:href="@{'/notes/delete/' + ${note.id}}" 
+           class="btn btn-sm btn-outline-danger"
+           onclick="event.stopPropagation(); return confirm('Are you sure..🤔 you want to delete this note?')">
+           Delete
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".clickable-card").forEach(card => {
+      card.addEventListener("click", function () {
+        const noteId = this.getAttribute("data-note-id");
+        window.location.href = `/notes/view/${noteId}`;
+      });
+    });
+  });
+</script>
+
+<script>
+  // Request permission when the page loads
+  document.addEventListener("DOMContentLoaded", () => {
+    if ("Notification" in window) {
+      Notification.requestPermission().then(permission => {
+        console.log("Notification permission:", permission);
+      });
+    }
+  });
+</script>
+<script th:inline="javascript">
+  /*<![CDATA[*/
+  const notes = /*[[${notes}]]*/ [];  // Thymeleaf will output notes as JSON
+
+  function checkReminders() {
+    const now = new Date();
+    notes.forEach(note => {
+      if (note.reminder) {
+        const reminderTime = new Date(note.reminder);
+        const timeDiff = reminderTime - now;
+
+        if (timeDiff > 0 && timeDiff < 60000) {  // due within next 1 minute
+          showNotification(note.title, note.content);
+        }
+      }
+    });
+  }
+
+  function showNotification(title, content) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("🔔 Reminder: " + title, alert("Reminder: " + title + "\n" + content), {
+        body: content,
+        // icon: "/images/bell.png"  // optional icon
+      });
+    } else {
+      alert("Reminder: " + title + "\n" + content);
+    }
+  }
+
+  setInterval(checkReminders, 30000);  // check every 30 seconds
+  /*]]>*/
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

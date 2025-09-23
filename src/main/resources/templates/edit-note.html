@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Note - NoteManager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h2 class="mb-4 text-center fw-bold text-primary">Edit Note</h2>
+
+    <form th:action="@{'/notes/edit/' + ${note.id}}" method="post">
+      
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" th:value="${note.title}" required>
+      </div>
+
+      <!-- Content -->
+      <div class="mb-3">
+        <label class="form-label">Content</label>
+        <textarea name="content" class="form-control" rows="4" required
+                  th:text="${note.content}"></textarea>
+      </div>
+
+      <!-- Category -->
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <input type="text" name="category" class="form-control" th:value="${note.category}">
+      </div>
+
+      <!-- Mood -->
+      <div class="mb-3">
+        <label class="form-label">Mood</label>
+        <select name="mood" class="form-select">
+          <option th:selected="${note.mood == 'happy'}" value="happy">😊 Happy</option>
+          <option th:selected="${note.mood == 'neutral'}" value="neutral">😐 Neutral</option>
+          <option th:selected="${note.mood == 'sad'}" value="sad">😢 Sad</option>
+        </select>
+      </div>
+
+      <!-- Color -->
+      <div class="mb-3">
+        <label class="form-label">Color</label>
+        <input type="color" name="color" class="form-control form-control-color"
+               th:value="${note.color != null ? note.color : '#ffffff'}">
+      </div>
+
+      <!-- Priority -->
+      <div class="mb-3">
+        <label class="form-label">Priority</label>
+        <select name="priority" class="form-select">
+          <option th:selected="${note.priority == 'HIGH'}" value="HIGH">HIGH</option>
+          <option th:selected="${note.priority == 'MEDIUM'}" value="MEDIUM">MEDIUM</option>
+          <option th:selected="${note.priority == 'LOW'}" value="LOW">LOW</option>
+        </select>
+      </div>
+
+      <!-- Reminder -->
+      <div class="mb-3">
+        <label class="form-label">Reminder</label>
+        <input type="datetime-local" name="reminder" class="form-control"
+       th:value="${note.reminder != null ? #temporals.format(note.reminder, 'yyyy-MM-dd''T''HH:mm') : ''}">
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between">
+        <a th:href="@{/notes/home}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Update Note</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
