@@ -1,4 +1,4 @@
-# NoteManager
+# NoteManager / Paperless
 
 A simple Spring Boot application for managing notes with user authentication.
 

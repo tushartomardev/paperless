@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Paperless</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        background: #f9fafc;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background: #1e2a78;
+        color: #fff;
+        padding: 1.5rem 2rem;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0.5rem 0;
+        font-size: 2rem;
+      }
+
+      /* Slider Styles */
+      .slider-container {
+        position: relative;
+        width: 100%;
+        max-width: 80vw;
+        margin: 2rem auto;
+        overflow: hidden;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background: white;
+      }
+
+      .slides {
+        display: flex;
+        transition: transform 1s ease-in-out;
+      }
+      
+        /* Ellipse / pill style for CTA */
+        .cta-ellipse {
+          border-radius: 999px; /* pill/ellipse */
+          padding: 0.8rem 2.2rem;
+          font-weight: 600;
+          letter-spacing: 0.2px;
+          border: 3px solid;
+          text-decoration: none;
+        }
+
+      .slide {
+        min-width: 100%;
+        flex-shrink: 0;
+        box-sizing: border-box;
+      }
+
+      .slide svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        max-height: 360px;
+      }
+
+      /* responsive SVG text sizing */
+      .slide svg text.title {
+        font-size: clamp(18px, 2.4vw, 28px);
+      }
+      .slide svg text.subtitle {
+        font-size: clamp(12px, 1.3vw, 16px);
+      }
+
+      /* Dots */
+      .dots {
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin: 0 5px;
+        background-color: #bbb;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .dot.active {
+        background-color: #1e2a78;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1rem;
+        background: #f1f3f8;
+        color: #555;
+        font-size: 0.9rem;
+        margin-top: auto;
+      }
+      /* Button animation */
+.animated-cta {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 1s; /* delay so it appears after slider loads */
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to Paperless</h1>
+      <p>Smart Notes. Smarter You. 💡</p>
+    </header>
+
+    <!-- Auto Slider -->
+    <section class="slider-container">
+      <div class="slides" id="slides">
+        <!-- 1️⃣ Slide 1: Productivity -->
+        <div class="slide">
+          <svg viewBox="0 0 800 250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#F4F7FF"/>
+            <circle cx="100" cy="120" r="60" fill="#DDE9FF"/>
+            <circle cx="700" cy="70" r="90" fill="#E3F7E9"/>
+            <text class="title" x="50%" y="45%" text-anchor="middle" font-family="sans-serif" fill="#1E2A78" font-weight="700">
+              Organize Smarter with Paperless AI
+            </text>
+            <text class="subtitle" x="50%" y="65%" text-anchor="middle" font-family="sans-serif" fill="#5A6CA8">
+              Manage notes, reminders, and focus tasks — all in one place.
+            </text>
+          </svg>
+        </div>
+
+        <!-- 2️⃣ Slide 2: Wellness -->
+        <div class="slide">
+          <svg viewBox="0 0 800 250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#FFF9F2"/>
+            <circle cx="700" cy="200" r="120" fill="#FFE2C2"/>
+            <circle cx="100" cy="60" r="80" fill="#FFF0DC"/>
+            <text class="title" x="50%" y="45%" text-anchor="middle" font-family="sans-serif" fill="#8B4513" font-weight="700">
+              Improve Your Yoga Plan 🧘‍♀️
+            </text>
+            <text class="subtitle" x="50%" y="65%" text-anchor="middle" font-family="sans-serif" fill="#9B6B2B">
+              Build mindful routines effortlessly.
+            </text>
+          </svg>
+        </div>
+
+        <!-- 3️⃣ Slide 3: AI Assistant -->
+        <div class="slide">
+          <svg viewBox="0 0 800 250" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#F2F9FF"/>
+            <circle cx="120" cy="130" r="90" fill="#D4EDFF"/>
+            <circle cx="680" cy="80" r="110" fill="#E0F5FF"/>
+            <text class="title" x="50%" y="45%" text-anchor="middle" font-family="sans-serif" fill="#004AAD" font-weight="700">
+              Chat. Plan. Focus. 📋
+            </text>
+            <text class="subtitle" x="50%" y="65%" text-anchor="middle" font-family="sans-serif" fill="#3A6EAA">
+              Your AI-powered note companion — always ready to help.
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div class="dots">
+        <span class="dot active" onclick="moveToSlide(0)"></span>
+        <span class="dot" onclick="moveToSlide(1)"></span>
+        <span class="dot" onclick="moveToSlide(2)"></span>
+      </div>
+    </section>
+
+    <!-- Bottom CTA just outside slider -->
+    <div class="slider-bottom-cta" style="display:flex; justify-content:center; margin-top:1rem;">
+    <a class="btn btn-primary btn-lg animated-cta cta-ellipse" th:href="@{/signup}">
+    Get started
+    </a>
+    </div>
+
+    <footer>
+      © 2025 Paperless. All rights reserved.
+    </footer>
+
+    <script>
+      const slides = document.getElementById("slides");
+      const dots = document.querySelectorAll(".dot");
+      let currentIndex = 0;
+      const totalSlides = dots.length;
+
+      function moveToSlide(index) {
+        currentIndex = index;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        updateDots();
+      }
+
+      function updateDots() {
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentIndex);
+        });
+      }
+
+      function autoSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        moveToSlide(currentIndex);
+      }
+
+      setInterval(autoSlide, 4000); // Change every 4 seconds
+    </script>
+  </body>
+</html>

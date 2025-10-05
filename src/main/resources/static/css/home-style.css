@@ -294,7 +294,11 @@ h2 {
   }
 
   #searchInput{
-    border-radius: 20px;
+    border-radius: 2rem;
+  }
+
+  .custom-search {
+    border-radius: 18px !important;
   }
 
   #searchInput:focus {
